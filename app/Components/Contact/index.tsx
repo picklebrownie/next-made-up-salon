@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 export function ContactCardSimple({ person }: { person: Person }) {
     return (
-        <div className={`backdrop-blur-lg shadow-slate/60 shadow-lg rounded-2xl bg-gradient-to-br from-${person.color}-200 to-${person.color}-400 p-10 max-w-md transform transition duration-500 hover:scale-110 hover:from-${person.color}-200 hover:to-${person.color}-500`}>
+        <div className={`backdrop-blur-lg shadow-slate/60 shadow-lg rounded-2xl bg-linear-to-br from-${person.color}-200 to-${person.color}-400 p-10 max-w-md transform transition duration-500 hover:scale-110 hover:from-${person.color}-200 hover:to-${person.color}-500`}>
           <div className="flex flex-row justify-between items-center">
             <h3 className={`text-base font-bold h-fit tracking-wide leading-7 text-${person.color}-950`}>
               {person.name} 
@@ -35,7 +35,7 @@ export function ContactCardSimple({ person }: { person: Person }) {
 
 export function ContactCallout({ people }: { people: People }) {
     return (
-        <div className="bg-white py-8 bg-gradient-to-b from-white to-slate-200">
+        <div className="bg-white py-8 bg-linear-to-b from-white to-slate-200">
             <Image
               height={100}
               width={540}

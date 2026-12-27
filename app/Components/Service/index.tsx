@@ -72,7 +72,7 @@ export function ServiceCardRight({ service }: { service: Service }) {
 export function ServicesSectionHome({services} : {services: Service[]}) {
     return (
         <div className='pt-8 grid w-full'>
-            <div className='bg-gradient-to-b from-transparent to-emerald-50 grid pt-4'>
+            <div className='bg-linear-to-b from-transparent to-emerald-50 grid pt-4'>
                 <div className="relative h-20 w-40 sm:h-32 sm:w-60 lg:h-44 lg:w-96 mx-auto">
                     <Image 
                         fill
@@ -84,9 +84,9 @@ export function ServicesSectionHome({services} : {services: Service[]}) {
                     />
                 </div>
             </div>
-            <div className='bg-gradient-to-t from-transparent to-emerald-50 grid pb-12'>
+            <div className='bg-linear-to-t from-transparent to-emerald-50 grid pb-12'>
                 {/* <h2 className='text-center text-3xl text-yellow-900'>Featured Techniques</h2> */}
-                <p className='mt-8 text-lg leading-8 text-gray-600 text-center px-8 lg:pt-8 max-w-2xl justify-self-center drop-shadow-sm'>
+                <p className='mt-8 text-lg leading-8 text-gray-600 text-center px-8 lg:pt-8 max-w-2xl justify-self-center drop-shadow-xs'>
                     Made Up Salon is a full-service salon, offering a wide range of services to meet your hair care needs. Here are some featured <a href="/services" className='text-yellow-600' >services</a> we offer!
                 </p>
             </div>
