@@ -1,5 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap')
+layer(base);
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-handrawn: 'Permanent Marker', cursive;
+  --background-image-pattern: url(/bg-pattern.svg);
+}
+
+/* Dynamic contact-card color classes are constructed at runtime. */
+@source inline("from-yellow-200 to-yellow-400 to-yellow-500 text-yellow-950 text-yellow-900 from-emerald-200 to-emerald-400 to-emerald-500 text-emerald-950 text-emerald-900");
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}

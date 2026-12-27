@@ -22,7 +22,7 @@ export default function About(){
           aria-hidden="true"
         >
           <div
-            className="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-emerald-200 to-yellow-300 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+            className="relative left-[calc(50%-11rem)] aspect-1155/678 w-[36.125rem] -translate-x-1/2 rotate-30 bg-linear-to-tr from-emerald-200 to-yellow-300 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
             style={{
               clipPath:
                 'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
@@ -34,20 +34,20 @@ export default function About(){
             <h1 className="text-4xl font-handrawn text-gray-900 sm:text-5xl drop-shadow-md tracking-wide">
                 Where Beauty Blossoms
             </h1>
-            <p className="mt-6 text-lg leading-8 text-gray-700 drop-shadow-sm px-8">
+            <p className="mt-6 text-lg leading-8 text-gray-700 drop-shadow-xs px-8">
                 Lily and Rose started their salon with a vision to create a welcoming and inclusive space for women. Their mission is to bring out the unique beauty in every woman who walks through their doors.
             </p>
             <div className="mt-10 flex items-center justify-center gap-x-6">
             </div>
           </div>
         </div>
-        <div className='absolute bottom-0 w-full h-52 bg-gradient-to-b -z-10 from-transparent to-white'></div>
+        <div className='absolute bottom-0 w-full h-52 bg-linear-to-b -z-10 from-transparent to-white'></div>
         <div
           className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"
           aria-hidden="true"
         >
           <div
-            className="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-yellow-300 to-emerald-200 opacity-20 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
+            className="relative left-[calc(50%+3rem)] aspect-1155/678 w-[36.125rem] -translate-x-1/2 bg-linear-to-tr from-yellow-300 to-emerald-200 opacity-20 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
             style={{
               clipPath:
                 'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
