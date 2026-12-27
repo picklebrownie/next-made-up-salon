@@ -1,66 +1,55 @@
+import type { Metadata } from "next"
 import { people } from "../utils/people"
 import { AboutPersonListItemCard } from "../Components/About"
 import { ContactCallout } from "../Components/Contact"
+import { DecorativeBlob } from "../Components/DecorativeBlob"
 import Image from "next/image"
 
+export const metadata: Metadata = {
+    title: 'About',
+    description: 'Meet Lily and Rose and learn how Made Up Salon became a welcoming neighborhood hair studio.',
+}
+
 export default function About(){
-    return ( 
+    return (
         <>
         <div className="relative isolate pt-14 ">
           <div className="absolute inset-0 -z-10 h-full w-full">
             <Image
               fill
               sizes="100vw"
-              src="/hero-about.png"
+              src="/hero-about.webp"
               alt=""
               className="h-full w-full object-cover opacity-20"
               priority
             />
           </div>
-        <div
+        <DecorativeBlob
           className="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
-          aria-hidden="true"
-        >
-          <div
-            className="relative left-[calc(50%-11rem)] aspect-1155/678 w-[36.125rem] -translate-x-1/2 rotate-30 bg-linear-to-tr from-emerald-200 to-yellow-300 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-          />
-        </div>
+          innerClassName="relative left-[calc(50%-11rem)] aspect-1155/678 w-[36.125rem] -translate-x-1/2 rotate-30 bg-linear-to-tr from-emerald-200 to-yellow-300 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
+        />
         <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56 px-10">
           <div className="text-center">
-            <h1 className="text-4xl font-handrawn text-gray-900 sm:text-5xl drop-shadow-md tracking-wide">
+            <h1 className="text-4xl font-handrawn text-gray-900 sm:text-5xl tracking-wide">
                 Where Beauty Blossoms
             </h1>
-            <p className="mt-6 text-lg leading-8 text-gray-700 drop-shadow-xs px-8">
+            <p className="mt-6 text-lg leading-8 text-gray-700 px-8">
                 Lily and Rose started their salon with a vision to create a welcoming and inclusive space for women. Their mission is to bring out the unique beauty in every woman who walks through their doors.
             </p>
-            <div className="mt-10 flex items-center justify-center gap-x-6">
-            </div>
           </div>
         </div>
         <div className='absolute bottom-0 w-full h-52 bg-linear-to-b -z-10 from-transparent to-white'></div>
-        <div
+        <DecorativeBlob
           className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"
-          aria-hidden="true"
-        >
-          <div
-            className="relative left-[calc(50%+3rem)] aspect-1155/678 w-[36.125rem] -translate-x-1/2 bg-linear-to-tr from-yellow-300 to-emerald-200 opacity-20 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
-            style={{
-              clipPath:
-                'polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)',
-            }}
-          />
-        </div>
+          innerClassName="relative left-[calc(50%+3rem)] aspect-1155/678 w-[36.125rem] -translate-x-1/2 bg-linear-to-tr from-yellow-300 to-emerald-200 opacity-20 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"
+        />
       </div>
 
       <div className='min-w-full px-8 grid justify-items-center'>
 
-            <h3 className="text-3xl font-handrawn text-yellow-700 sm:text-4xl drop-shadow-md tracking-wide">
+            <h2 className="text-3xl font-handrawn text-yellow-800 sm:text-4xl tracking-wide">
                 Our Story
-            </h3>
+            </h2>
             <p className='max-w-5xl mt-6 text-lg px-4 sm:px-8 leading-8 text-gray-600 indent-12 justify-self-center'>
             Our story began in the heart of a small town where two sisters, Lily and Rose, had a vision to create a welcoming and inclusive space for women to feel beautiful and confident. Armed with a passion for hair and a love for their community, they set out to make their dream a reality. </p>
             <p className='max-w-5xl mt-6 text-lg px-4 sm:px-8 leading-8 text-gray-600 indent-12 justify-self-center'>
@@ -71,9 +60,9 @@ export default function About(){
         </div>
 
       <div className="bg-white pb-8 grid justify-items-center pt-20">
-            <h3 className="text-3xl font-handrawn text-yellow-700 sm:text-4xl drop-shadow-md tracking-wide">
+            <h2 className="text-3xl font-handrawn text-yellow-800 sm:text-4xl tracking-wide">
                 Meet our Experts
-            </h3>
+            </h2>
             <p className='max-w-3xl mt-6 text-lg px-4 sm:px-8 leading-8 text-gray-600 text-center justify-self-center'>
                 Lily and Rose make a dynamic duo, complementing each other&apos;s strengths to bring out the best in every client&apos;s hair. With unparalleled skills and dedication to our craft, Lily and Rose are committed to making every client look and feel their absolute best. </p>
             <div className="mx-auto max-w-7xl px-4 lg:px-8">
@@ -88,7 +77,7 @@ export default function About(){
             </div>
         </div>
 
-        <ContactCallout people={people.slice(0, 2)}/>
+        <ContactCallout people={people}/>
 
         </>
     )
