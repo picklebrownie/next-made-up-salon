@@ -1,13 +1,14 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { Service } from "../../utils/services"
+import { ServiceCardTitle } from "./ServiceCardTitle"
 
 /**
  * displays a service card with image on the left
  */
 export function ServiceCardLeft({ service }: { service: Service }) {
     return (
-        <article className="relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
+        <article className="group relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
             <div className="relative col-span-5 col-start-1 row-span-4 h-80 min-h-full">
                 <div className="absolute inset-0 rounded-r-xl ring-1 ring-inset ring-gray-900/10">
                     <Image
@@ -20,9 +21,7 @@ export function ServiceCardLeft({ service }: { service: Service }) {
                 </div>
             </div>
             <div className="z-10 col-span-6 col-start-6 row-span-1 row-start-1 -ml-3 grid content-end">
-                <h3 className="mt-3 text-3xl font-handrawn leading-10 tracking-wide text-yellow-800">
-                    {service.name}
-                </h3>
+                <ServiceCardTitle name={service.name} direction="away-right" />
             </div>
             <div className="col-span-7 col-start-6 row-span-3 row-start-2 pl-2 pr-3">
                 <div className="relative max-w-xl">
@@ -38,7 +37,7 @@ export function ServiceCardLeft({ service }: { service: Service }) {
  */
 export function ServiceCardRight({ service }: { service: Service }) {
     return (
-        <article className="relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
+        <article className="group relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
             <div className="relative col-span-5 col-start-8 row-span-4 row-start-1 h-80 min-h-full">
                 <div className="absolute inset-0 rounded-l-xl ring-1 ring-inset ring-gray-900/10">
                     <Image
@@ -51,9 +50,7 @@ export function ServiceCardRight({ service }: { service: Service }) {
                 </div>
             </div>
             <div className="z-10 col-span-7 col-start-1 row-span-1 row-start-1 -mr-3 grid content-end text-end">
-                <h3 className="mt-3 text-3xl font-handrawn leading-10 tracking-wide text-yellow-800">
-                    {service.name}
-                </h3>
+                <ServiceCardTitle name={service.name} direction="away-left" />
             </div>
             <div className="col-span-7 col-start-1 row-span-3 row-start-2 grid justify-items-end pl-2 pr-3 text-end">
                 <div className="relative max-w-xl">
