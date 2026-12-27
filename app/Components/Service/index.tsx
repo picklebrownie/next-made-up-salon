@@ -2,40 +2,66 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Service } from "../../utils/services"
 
-function ServiceCard({
-    service,
-    imageOnRight = false,
-}: {
-    service: Service
-    imageOnRight?: boolean
-}) {
+/**
+ * displays a service card with image on the left
+ */
+export function ServiceCardLeft({ service }: { service: Service }) {
     return (
-        <article className="grid w-full max-w-5xl grid-cols-1 gap-4 px-4 md:grid-cols-12 md:items-center md:gap-6 md:px-8">
-            <div className={`relative h-64 overflow-hidden rounded-xl ring-1 ring-inset ring-gray-900/10 md:col-span-5 md:h-80 ${imageOnRight ? 'md:order-2' : ''}`}>
-                <Image
-                    fill
-                    sizes="(min-width: 768px) 40vw, 100vw"
-                    src={service.imageSrc}
-                    alt={service.imageAlt}
-                    className="bg-gray-50 object-cover"
-                />
+        <article className="relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
+            <div className="relative col-span-5 col-start-1 row-span-4 h-80 min-h-full">
+                <div className="absolute inset-0 rounded-r-xl ring-1 ring-inset ring-gray-900/10">
+                    <Image
+                        fill
+                        sizes="42vw"
+                        src={service.imageSrc}
+                        alt={service.imageAlt}
+                        className="rounded-r-xl bg-gray-50 object-cover"
+                    />
+                </div>
             </div>
-            <div className={`md:col-span-7 ${imageOnRight ? 'md:order-1 md:text-end' : ''}`}>
-                <h3 className="text-3xl font-handrawn leading-10 tracking-wide text-yellow-800">
+            <div className="z-10 col-span-6 col-start-6 row-span-1 row-start-1 -ml-3 grid content-end">
+                <h3 className="mt-3 text-3xl font-handrawn leading-10 tracking-wide text-yellow-800">
                     {service.name}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-gray-600 md:text-base">{service.description}</p>
+            </div>
+            <div className="col-span-7 col-start-6 row-span-3 row-start-2 pl-2 pr-3">
+                <div className="relative max-w-xl">
+                    <p className="mt-1 text-sm leading-6 text-gray-600">{service.description}</p>
+                </div>
             </div>
         </article>
     )
 }
 
-export function ServiceCardLeft({ service }: { service: Service }) {
-    return <ServiceCard service={service} />
-}
-
+/**
+ * displays a service card with image on the right
+ */
 export function ServiceCardRight({ service }: { service: Service }) {
-    return <ServiceCard service={service} imageOnRight />
+    return (
+        <article className="relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
+            <div className="relative col-span-5 col-start-8 row-span-4 row-start-1 h-80 min-h-full">
+                <div className="absolute inset-0 rounded-l-xl ring-1 ring-inset ring-gray-900/10">
+                    <Image
+                        fill
+                        sizes="42vw"
+                        src={service.imageSrc}
+                        alt={service.imageAlt}
+                        className="rounded-l-xl bg-gray-50 object-cover"
+                    />
+                </div>
+            </div>
+            <div className="z-10 col-span-7 col-start-1 row-span-1 row-start-1 -mr-3 grid content-end text-end">
+                <h3 className="mt-3 text-3xl font-handrawn leading-10 tracking-wide text-yellow-800">
+                    {service.name}
+                </h3>
+            </div>
+            <div className="col-span-7 col-start-1 row-span-3 row-start-2 grid justify-items-end pl-2 pr-3 text-end">
+                <div className="relative max-w-xl">
+                    <p className="mt-1 text-sm leading-6 text-gray-600">{service.description}</p>
+                </div>
+            </div>
+        </article>
+    )
 }
 
 export function ServicesSectionHome({services} : {services: Service[]}) {
@@ -58,7 +84,7 @@ export function ServicesSectionHome({services} : {services: Service[]}) {
                     Made Up Salon is a full-service salon, offering a wide range of services to meet your hair care needs. Here are some featured <Link href="/services" className='font-semibold text-yellow-800 underline-offset-2 hover:underline'>services</Link> we offer.
                 </p>
             </div>
-            <div className="mt-4 gap-y-10 lg:mt-20 grid justify-items-center">
+            <div className="mt-4 gap-y-8 lg:mt-20 grid justify-items-center">
                 {services.map(function(service, i) {
                     if(i % 2 === 0) {
                         return <ServiceCardLeft key={service.id}  service={service} />
@@ -108,13 +134,13 @@ export function ServicesList({services}: {services: Service[]}) {
 
   export function ServiceHero() {
     return (
-        <div className="relative isolate overflow-hidden px-6 pt-40 pb-8 md:pt-60 lg:px-8">
+        <div className="relative isolate overflow-x-clip px-6 pt-40 pb-8 md:pt-60 lg:px-8">
             <Image
             height={800}
             width={420}
             src="/hero-services.png"
             alt=""
-            className="absolute top-4 right-0 -z-10 h-full max-w-[45%] object-contain object-right opacity-10 md:top-24 md:max-w-none lg:right-8 xl:right-32"
+            className="absolute top-4 -right-32 -z-10 h-full object-scale-down opacity-10 md:top-24 lg:right-8 xl:right-32"
             priority
             />
             <div className="mx-auto max-w-4xl text-center">

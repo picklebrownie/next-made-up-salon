@@ -15,7 +15,7 @@ export default function Services(){
     const featuresServices = [...services.slice(5, 8)]
 
     return (
-        <>
+        <div className="overflow-x-clip">
 
         <ServiceHero />
 
@@ -28,7 +28,7 @@ export default function Services(){
             priority
         />
 
-            <div className="gap-y-10 grid justify-items-center">
+            <div className="gap-y-8 grid justify-items-center">
                 {featuresServices.map(function(service, i) {
                     if(i % 2 === 0) {
                         return <ServiceCardLeft key={service.id} service={service} />
@@ -43,6 +43,6 @@ export default function Services(){
             <ServicesList services={sortedServices} />
 
             <ContactCallout people={people}/>
-        </>
+        </div>
     )
 }

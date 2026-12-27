@@ -7,11 +7,11 @@ import { Hero } from './Components/Hero';
 
 export default function Home() {
   return (
-    <>
+    <div className="overflow-x-clip">
       <Hero />
       <AboutTeamSectionHome people={people} />
       <ServicesSectionHome services={services.slice(0, 5)} />
       <ContactCallout people={people}/>
-    </>
+    </div>
   )
 }
