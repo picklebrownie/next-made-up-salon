@@ -52,9 +52,11 @@ function fittedTransform(title: HTMLElement, direction: "away-right" | "away-lef
 export function ServiceCardTitle({
     name,
     direction,
+    headingLevel = 2,
 }: {
     name: string
     direction: "away-right" | "away-left"
+    headingLevel?: 2 | 3
 }) {
     const titleRef = useRef<HTMLHeadingElement>(null)
     const [scrollRevealed, setScrollRevealed] = useState(false)
@@ -117,12 +119,14 @@ export function ServiceCardTitle({
         ? "motion-safe:[@media(hover:hover)_and_(pointer:fine)_and_(min-width:768px)]:group-hover:translate-x-12"
         : "motion-safe:[@media(hover:hover)_and_(pointer:fine)_and_(min-width:768px)]:group-hover:-translate-x-12"
 
+    const Heading = headingLevel === 3 ? "h3" : "h2"
+
     return (
-        <h3
+        <Heading
             ref={titleRef}
             className={`mt-3 text-3xl font-handrawn leading-10 tracking-wide text-yellow-800 transition duration-300 ease-in-out motion-reduce:transform-none motion-reduce:transition-none motion-safe:[@media(hover:hover)_and_(pointer:fine)_and_(min-width:768px)]:group-hover:scale-110 ${hoverShift}`}
         >
             {name}
-        </h3>
+        </Heading>
     )
 }
