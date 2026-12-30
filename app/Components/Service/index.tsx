@@ -6,7 +6,13 @@ import { ServiceCardTitle } from "./ServiceCardTitle"
 /**
  * displays a service card with image on the left
  */
-export function ServiceCardLeft({ service }: { service: Service }) {
+export function ServiceCardLeft({
+    service,
+    headingLevel = 2,
+}: {
+    service: Service
+    headingLevel?: 2 | 3
+}) {
     return (
         <article className="group relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
             <div className="relative col-span-5 col-start-1 row-span-4 h-80 min-h-full">
@@ -21,7 +27,7 @@ export function ServiceCardLeft({ service }: { service: Service }) {
                 </div>
             </div>
             <div className="z-10 col-span-6 col-start-6 row-span-1 row-start-1 -ml-3 grid content-end">
-                <ServiceCardTitle name={service.name} direction="away-right" />
+                <ServiceCardTitle name={service.name} direction="away-right" headingLevel={headingLevel} />
             </div>
             <div className="col-span-7 col-start-6 row-span-3 row-start-2 pl-2 pr-3">
                 <div className="relative max-w-xl">
@@ -35,7 +41,13 @@ export function ServiceCardLeft({ service }: { service: Service }) {
 /**
  * displays a service card with image on the right
  */
-export function ServiceCardRight({ service }: { service: Service }) {
+export function ServiceCardRight({
+    service,
+    headingLevel = 2,
+}: {
+    service: Service
+    headingLevel?: 2 | 3
+}) {
     return (
         <article className="group relative isolate grid min-h-full min-w-full grid-cols-12 grid-rows-4">
             <div className="relative col-span-5 col-start-8 row-span-4 row-start-1 h-80 min-h-full">
@@ -50,7 +62,7 @@ export function ServiceCardRight({ service }: { service: Service }) {
                 </div>
             </div>
             <div className="z-10 col-span-7 col-start-1 row-span-1 row-start-1 -mr-3 grid content-end text-end">
-                <ServiceCardTitle name={service.name} direction="away-left" />
+                <ServiceCardTitle name={service.name} direction="away-left" headingLevel={headingLevel} />
             </div>
             <div className="col-span-7 col-start-1 row-span-3 row-start-2 grid justify-items-end pl-2 pr-3 text-end">
                 <div className="relative max-w-xl">
@@ -84,9 +96,9 @@ export function ServicesSectionHome({services} : {services: Service[]}) {
             <div className="mt-4 gap-y-8 lg:mt-20 grid justify-items-center">
                 {services.map(function(service, i) {
                     if(i % 2 === 0) {
-                        return <ServiceCardLeft key={service.id}  service={service} />
+                        return <ServiceCardLeft key={service.id}  service={service} headingLevel={3} />
                     }  else {
-                        return <ServiceCardRight key={service.id} service={service} />
+                        return <ServiceCardRight key={service.id} service={service} headingLevel={3} />
                     }
                 })}
             </div>
